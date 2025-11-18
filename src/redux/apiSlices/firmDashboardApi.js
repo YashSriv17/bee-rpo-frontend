@@ -1,0 +1,134 @@
+import { createApi } from '@reduxjs/toolkit/query/react';
+import baseQuery from '../baseQuery';
+import { showToast } from '../../components/toastService';
+
+export const firmDashboardApi = createApi({
+    reducerPath: 'firmDashboardApi',
+    baseQuery,
+    tagTypes: ['Entities', 'Auditors'],
+    endpoints: (builder) => ({
+
+        searchFirmByName: builder.query({
+            query: (firmName) => `firms/firm_id/${firmName}`,
+            async onQueryStarted(arg, { queryFulfilled }) {
+                try {
+                    
+                    await queryFulfilled;
+                } catch (error) {
+                    const detail =
+                        error?.error?.data?.detail || error?.data?.detail || "Unknown error";
+                    showToast({
+                        title: "Empanelled Auditing Firm Not Found",
+                        description: detail,
+                        status: 'error',
+                    });
+                }
+            }
+        }),
+
+        getFirmEntities: builder.query({
+            query: (firm_name) => `firms/mapped/firm_id/${firm_name}`,
+            providesTags: ['Entities'],
+            transformResponse: (response) => response || [],
+            onError: () => {
+                showToast({
+                    title: "Error fetching firm entities",
+                    status: "error",
+                });
+            }
+        }),
+
+        getFirmAuditors: builder.query({
+            query: (firm_name) => `aea/mapped-aeas/${firm_name}`,
+            transformResponse: (response) => response || [],
+            providesTags: ['Auditors'],
+            onError: () => {
+                showToast({
+                    title: "Error fetching firm auditors",
+                    status: "error",
+                });
+            }
+        }),
+
+        approveAuditor: builder.mutation({
+            query: ({ auditor_id, firm_name, user_id }) => ({
+                url: `aea/approve-auditor/${auditor_id}`,
+                method: 'POST',
+                body: { firm_name, user_id },
+            }),
+            invalidatesTags: ['Auditors'],
+            onQueryStarted: async (_, { queryFulfilled }) => {
+                try {
+                    await queryFulfilled;
+                    showToast({
+                        title: 'Auditor approved successfully.',
+                        status: 'success',
+                    });
+                } catch (err) {
+                    showToast({
+                        title: 'Error approving auditor',
+                        description: err?.error?.data?.detail || 'Unknown error',
+                        status: 'error',
+                    });
+                }
+            },
+        }),
+
+        rejectAuditor: builder.mutation({
+            query: ({ auditor_id, firm_name, user_id }) => ({
+                url: `aea/reject-auditor/${auditor_id}`,
+                method: 'POST',
+                body: { firm_name, user_id }
+            }),
+            invalidatesTags: ["Auditors"],
+            onQueryStarted: async (_, { queryFulfilled }) => {
+                try {
+                    await queryFulfilled;
+                    showToast({
+                        title: 'Auditor rejected successfully.',
+                        status: 'success',
+                    });
+                } catch (err) {
+                    showToast({
+                        title: 'Error rejecting auditor',
+                        description: err?.error?.data?.detail || 'Unknown error',
+                        status: 'error',
+                    });
+                }
+            },
+        }),
+
+        mapEntityAuditor: builder.mutation({
+            query: (payload) => ({
+                url: 'aea/entity-firm-auditor-mapping',
+                method: 'POST',
+                body: payload,
+            }),
+            invalidatesTags: ['Entities'],
+            onQueryStarted: async (_, { queryFulfilled }) => {
+                try {
+                    await queryFulfilled;
+                    showToast({
+                        title: 'Entity mapped to auditor successfully.',
+                        status: 'success',
+                    });
+                } catch (err) {
+                    showToast({
+                        title: 'Error mapping entity to auditor',
+                        description: err?.error?.data?.detail || 'Unknown error',
+                        status: 'error',
+                    });
+                }
+            },
+        }),
+    }),
+});
+
+export const {
+    useLazySearchFirmByNameQuery,
+    useGetFirmEntitiesQuery,
+    useGetFirmAuditorsQuery,
+    useApproveAuditorMutation,
+    useRejectAuditorMutation,
+    useMapEntityAuditorMutation,
+} = firmDashboardApi;

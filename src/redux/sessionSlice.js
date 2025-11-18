@@ -10,7 +10,7 @@ const sessionSlice = createSlice({
   reducers: {
     startSession: (state) => {
       state.isSessionActive = true;
-      state.timeLeft = 3 * 60; // 20 min
+      state.timeLeft = 20 * 60; // 20 min
     },
     decrementTime: (state) => {
       if (state.isSessionActive && state.timeLeft > 0) {

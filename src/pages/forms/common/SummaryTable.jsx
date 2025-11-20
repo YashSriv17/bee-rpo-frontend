@@ -41,7 +41,7 @@ export default function SummaryTable({
   const { summaryTableData, columnHeaders } = summaryConfig;
   const isMultiColumn =
     Array.isArray(columnHeaders) && columnHeaders.length > 0;
-
+  console.log(formData, "JKJLJ")
   return (
     <TableContainer
       borderWidth="1px"

@@ -100,7 +100,7 @@ export const firmDashboardApi = createApi({
 
         mapEntityAuditor: builder.mutation({
             query: (payload) => ({
-                url: 'aea/entity-firm-auditor-mapping',
+                url: 'firms/entity-firm-auditor-mapping',
                 method: 'POST',
                 body: payload,
             }),

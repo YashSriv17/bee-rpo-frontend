@@ -2,13 +2,12 @@ import { Flex, Heading, FormControl, FormLabel, Select, Button } from '@chakra-u
 import { useState } from 'react'
 import deloitte_theme from '../../theme'
 import TableComponent from '../../components/TableComponent'
-import { useSelector } from 'react-redux'
+
 import { useGetAeaEntitiesQuery, useGetAeaMappedFirmsQuery, useGetAllFirmsQuery, useMapAuditorFirmMutation } from '../../redux/apiSlices/aeaDashboardApi'
 
 function Management() {
-    const userDetails = useSelector((state) => state.login);
-    const { data: entities = [] } = useGetAeaEntitiesQuery(userDetails.username);
-    const { data: mappedFirms = [] } = useGetAeaMappedFirmsQuery(userDetails.username);
+    const { data: entities = [] } = useGetAeaEntitiesQuery();
+    const { data: mappedFirms = [] } = useGetAeaMappedFirmsQuery();
     const { data: allFirms = [] } = useGetAllFirmsQuery();
 
     const [selectedFirm, setSelectedFirm] = useState('');
@@ -18,7 +17,6 @@ function Management() {
         if (!selectedFirm) return;
         try {
             await mapAuditorFirm({
-                auditor_id: userDetails.username,
                 firm_id: selectedFirm
             }).unwrap();
             setSelectedFirm('');

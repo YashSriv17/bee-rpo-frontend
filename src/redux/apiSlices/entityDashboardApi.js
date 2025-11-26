@@ -8,7 +8,7 @@ export const entityDashboardApi = createApi({
     tagTypes: ['Firms', 'EnergyManagers'],
     endpoints: (builder) => ({
         getEnergyManagers: builder.query({
-            query: (entity_id) => `users/?entity_id=${entity_id}`,
+            query: () => `entity-users`,
             providesTags: ['EnergyManagers'],
             transformResponse: (response) => response,
             onError: (error) => {

@@ -78,7 +78,6 @@ function Management() {
                                                 </Select>
                                                 <Button
                                                     onClick={() => mapEntityAuditor({
-                                                        firm_name: userDetails.username,
                                                         auditor_id: selectedAuditor,
                                                         entity_id: entity.entity_id
                                                     })}

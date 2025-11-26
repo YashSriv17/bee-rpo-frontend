@@ -25,7 +25,7 @@ export const aeaDashboardApi = createApi({
         }),
 
         getAeaEntities: builder.query({
-            query: (username) => `aea/mapped-entities/${username}`,
+            query: () => `aea/mapped-entities`,
             providesTags: ['AEAEntities'],
             transformResponse: (response) => response || [],
             onError: () => {
@@ -37,7 +37,7 @@ export const aeaDashboardApi = createApi({
         }),
 
         getAeaMappedFirms: builder.query({
-            query: (username) => `aea/mapped-firms/${username}`,
+            query: () => `aea/mapped-firms`,
             providesTags: ['AEAFirms'],
             transformResponse: (response) => response || [],
             onError: () => {

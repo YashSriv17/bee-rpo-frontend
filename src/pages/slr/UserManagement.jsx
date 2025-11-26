@@ -11,7 +11,7 @@ import TableComponent from '../../components/TableComponent';
 
 function UserManagement() {
     const userDetails = useSelector(state => state.login);
-    const { data: energyManagers = [], isLoading: energyManagersLoading } = useGetEnergyManagersQuery(userDetails.entity_id);
+    const { data: energyManagers = [], isLoading: energyManagersLoading } = useGetEnergyManagersQuery();
     const [showAddUserModal, setShowAddUserModal] = useState(false);
 
     const { data: registeredFirm = [] } = useGetRegisteredFirmsQuery(userDetails.entity_id);
